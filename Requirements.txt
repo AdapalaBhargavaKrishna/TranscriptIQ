@@ -1,6 +1,7 @@
 yt-dlp
 pydub
 ffmpeg-python
+audioop-lts
 
 openai-whisper
 torch
