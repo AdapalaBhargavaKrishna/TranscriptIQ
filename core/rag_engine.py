@@ -14,8 +14,8 @@ def get_llm():
 def format_docs(docs):
     return '\n\n'.join([doc.page_content for doc in docs])
 
-def build_rag_chain(transcript : str):
-    vector_store = build_vector_store(transcript)
+def build_rag_chain(transcript : str, chunk_size : int = 500):
+    vector_store = build_vector_store(transcript, chunk_size = chunk_size)
     retriever = get_retriever(vector_store , k = 4)
 
     llm = get_llm()
