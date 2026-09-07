@@ -10,6 +10,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from utils.audio_processor import process_input
 from core.transcriber import transcribe_all, WHISPER_MODEL, SARVAM_MODEL
+from core.llm import get_llm_settings
 from core.summarize import summarize, generate_title
 from core.extractor import extract_action_items, extract_key_decisions, extract_questions
 from core.rag_engine import build_rag_chain, ask_question
@@ -164,11 +165,13 @@ def reset_results():
 # ---------------------------------------------------------------------------
 # Top nav bar
 # ---------------------------------------------------------------------------
-mistral_ready = bool(os.getenv("MISTRAL_API_KEY"))
+llm_settings = get_llm_settings()
+llm_ready = bool(llm_settings["has_api_key"])
+llm_label = f"{llm_settings['provider']} / {llm_settings['model']}"
 key_chip = (
-    '<span class="chip chip-green">● Mistral Connected</span>'
-    if mistral_ready else
-    '<span class="chip chip-amber">● Mistral Key Missing</span>'
+    f'<span class="chip chip-green">● {llm_settings["provider"]} Connected</span>'
+    if llm_ready else
+    f'<span class="chip chip-amber">● {llm_settings["key_env"]} Missing</span>'
 )
 
 if wordmark_b64:
@@ -190,7 +193,7 @@ st.markdown(f"""
     </div>
     <div style="display: flex; gap: 10px;">
         {key_chip}
-        <span class="chip chip-orange">Whisper + Mistral</span>
+        <span class="chip chip-orange">Whisper + {llm_label}</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -234,8 +237,8 @@ with col_controls:
     )
 
     missing_keys = []
-    if not mistral_ready:
-        missing_keys.append("MISTRAL_API_KEY")
+    if not llm_ready:
+        missing_keys.append(str(llm_settings["key_env"]))
     if language == "hinglish" and not os.getenv("SARVAM_API_KEY"):
         missing_keys.append("SARVAM_API_KEY")
     if missing_keys:
