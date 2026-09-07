@@ -30,6 +30,14 @@ def build_vector_store(transcript : str) -> Chroma:
     ]
 
     embeddings = get_embeddings()
+
+    existing = Chroma(
+        collection_name = COLLECTION_NAME,
+        embedding_function = embeddings,
+        persist_directory = CHROMA_DIR
+    )
+    existing.delete_collection()
+
     vector_store = Chroma.from_documents(
         documents = docs,
         embedding = embeddings,
