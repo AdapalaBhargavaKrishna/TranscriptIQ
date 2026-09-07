@@ -1,0 +1,14 @@
+[theme]
+base = "light"
+primaryColor = "#C2662D"
+backgroundColor = "#f8fafc"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#0f172a"
+font = "sans serif"
+
+[server]
+# Stop the file watcher from walking into the virtual env / generated
+# data dirs. This is what was spamming torchvision ModuleNotFoundError
+# noise at startup (it was scanning transformers' vision submodules
+# inside .venv for hot-reload paths we never need).
+folderWatchBlacklist = [".venv", "venv", "vector_db", "downloaders", "__pycache__"]
