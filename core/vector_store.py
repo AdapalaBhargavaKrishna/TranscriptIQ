@@ -14,12 +14,12 @@ def get_embeddings():
         model_kwargs = {'device' : 'cpu'}
     ) 
 
-def build_vector_store(transcript : str) -> Chroma:
+def build_vector_store(transcript : str, chunk_size : int = 500, chunk_overlap : int = 50) -> Chroma:
     print('Building vector store')
 
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size = 500,
-        chunk_overlap = 50
+        chunk_size = chunk_size,
+        chunk_overlap = chunk_overlap
     )
 
     chunks = splitter.split_text(transcript)
