@@ -32,3 +32,4 @@ python-dotenv
 numpy
 tqdm
 requests
+Pillow

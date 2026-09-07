@@ -28,7 +28,7 @@ def _image_b64(path: Path) -> str | None:
     return base64.b64encode(path.read_bytes()).decode()
 
 
-icon_b64 = _image_b64(ICON_PATH)
+wordmark_b64 = _image_b64(WORDMARK_PATH)
 
 st.set_page_config(
     page_title="TranscriptIQ • Audio Intelligence",
@@ -171,21 +171,17 @@ key_chip = (
     '<span class="chip chip-amber">● Mistral Key Missing</span>'
 )
 
-icon_b64 = _image_b64(ICON_PATH)
-
-if icon_b64:
-    brand_icon_html = f'<img class="brand-logo-img" src="data:image/png;base64,{icon_b64}" alt="TranscriptIQ"/>'
+if wordmark_b64:
+    brand_html = f'<img class="brand-logo-img" src="data:image/png;base64,{wordmark_b64}" alt="TranscriptIQ"/>'
 else:
-    # Fallback if assets/logo_icon.png hasn't been added to the repo yet.
-    brand_icon_html = '<div class="brand-icon">⚡</div>'
-
-brand_html = f"""
-    {brand_icon_html}
-    <div>
-        <p class="brand-title">TranscriptIQ</p>
-        <p class="brand-sub">Video/audio → transcript → summary → chat</p>
-    </div>
-"""
+    # Fallback if assets/logo_horizontal.png hasn't been added to the repo yet.
+    brand_html = """
+        <div class="brand-icon">⚡</div>
+        <div>
+            <p class="brand-title">TranscriptIQ</p>
+            <p class="brand-sub">Video/audio → transcript → summary → chat</p>
+        </div>
+    """
 
 st.markdown(f"""
 <div class="nav-bar">
