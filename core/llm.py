@@ -5,8 +5,8 @@ from langchain.chat_models import init_chat_model
 
 load_dotenv()
 
-DEFAULT_PROVIDER = "mistralai"
-DEFAULT_MODEL = "mistral-small-latest"
+# DEFAULT_PROVIDER = "mistralai"
+# DEFAULT_MODEL = "mistral-small-latest"
 
 DEFAULT_PROVIDER = "groq"
 DEFAULT_MODEL = "openai/gpt-oss-120b"
