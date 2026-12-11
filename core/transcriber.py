@@ -1,7 +1,4 @@
-import whisper
 import os
-import requests
-from pydub import AudioSegment
 
 # Sarvam's sync STT-translate API rejects audio longer than 30s.
 # We slice each chunk into 25s pieces (with a 5s safety margin) before sending.
@@ -23,6 +20,8 @@ def load_model():
     global _model  
 
     if _model is None: 
+        import whisper
+
         print(f"Loading Whisper model: {WHISPER_MODEL} ...")
         _model = whisper.load_model(WHISPER_MODEL) 
         print("Whisper model loaded.")
@@ -39,6 +38,8 @@ def transcribe_chunk_whisper(chunk_path: str) -> str:
 
 def _send_to_sarvam(piece_path: str) -> str:
     """Send one ≤30s WAV file to Sarvam and return the English transcript."""
+    import requests
+
     headers = {"api-subscription-key": SARVAM_API_KEY}
 
     with open(piece_path, "rb") as f:
@@ -67,6 +68,8 @@ def transcribe_chunk_sarvam(chunk_path: str) -> str:
     """
     if not SARVAM_API_KEY:
         raise RuntimeError("SARVAM_API_KEY is not set in environment / .env")
+
+    from pydub import AudioSegment
 
     audio = AudioSegment.from_wav(chunk_path)
     piece_ms = SARVAM_PIECE_SECONDS * 1000
@@ -120,4 +123,4 @@ def transcribe_all(chunks: list, language: str = "english") -> str:
 
     print("Transcription complete.")
 
-    return full_transcript.strip()  
+    return full_transcript.strip()

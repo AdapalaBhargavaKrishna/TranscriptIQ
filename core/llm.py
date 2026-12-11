@@ -1,7 +1,6 @@
 import os
 
 from dotenv import load_dotenv
-from langchain.chat_models import init_chat_model
 
 load_dotenv()
 
@@ -38,6 +37,8 @@ def get_llm():
         )
 
     api_key = os.getenv("LLM_API_KEY") or os.getenv(str(settings["key_env"]))
+    from langchain.chat_models import init_chat_model
+
     return init_chat_model(
         model=str(settings["model"]),
         model_provider=str(settings["provider"]),

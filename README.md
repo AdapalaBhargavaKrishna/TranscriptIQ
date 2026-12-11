@@ -84,7 +84,7 @@ TranscriptIQ/
 ├── utils/
 │   └── audio_processor.py     # Source resolution, download, chunking
 ├── vector_db/                # Persistent Chroma store (generated)
-└── config.toml               # Streamlit theme config
+└── .streamlit/config.toml    # Streamlit theme config
 ```
 
 ---

@@ -1,0 +1,18 @@
+[theme]
+base = "dark"
+font = "sans serif"
+
+[theme.dark]
+primaryColor = "#ED9A76"
+backgroundColor = "#1D1A17"
+secondaryBackgroundColor = "#302620"
+textColor = "#FCF0E4"
+
+[theme.light]
+primaryColor = "#9D442C"
+backgroundColor = "#F5F0E8"
+secondaryBackgroundColor = "#F0E4D9"
+textColor = "#362A23"
+
+[server]
+folderWatchBlacklist = [".venv", "venv", "vector_db", "downloaders", "__pycache__"]
